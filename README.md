@@ -1,18 +1,18 @@
-# Backend - Systeme d'inscription aux evenements
+# Backend - Event Registration System
 
-API REST permettant aux utilisateurs de creer un compte, de consulter les evenements et de s'inscrire ou se desinscrire.
+REST API that allows users to create accounts, view events, and register for or cancel event registrations.
 
-## Fonctionnalites
+## Features
 
-- Inscription et authentification des utilisateurs avec JWT
-- Gestion des utilisateurs et distinction entre organisateurs et participants
-- Creation, consultation, modification et suppression des evenements
-- Inscription, annulation et suivi des inscriptions
-- Controle du nombre de places disponibles
-- Gestion via l'interface d'administration Django
-- API REST avec Django REST Framework
+- User registration and JWT authentication
+- User management with organizer and participant roles
+- Event creation, retrieval, update, and deletion
+- Registration, cancellation, and registration tracking
+- Available capacity control
+- Django administration interface
+- REST API built with Django REST Framework
 
-## Technologies backend
+## Backend technologies
 
 - Python 3.12
 - Django 5.2
@@ -20,7 +20,7 @@ API REST permettant aux utilisateurs de creer un compte, de consulter les evenem
 - Django REST Framework Simple JWT
 - SQLite
 
-## Structure du projet
+## Project structure
 
 ```text
 .
@@ -40,84 +40,142 @@ API REST permettant aux utilisateurs de creer un compte, de consulter les evenem
 
 ## Installation
 
-1. Installer Python 3.12 ou une version compatible.
+1. Install Python 3.12 or a compatible version.
 
-2. Se placer dans le dossier du projet :
+2. Open the project directory:
 
 ```bash
 cd c:\Users\bakar\Desktop\stage\System_inscription
 ```
 
-3. Creer et activer un environnement virtuel :
+3. Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
 ```
 
-4. Installer les dependances backend :
+4. Install the backend dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-5. Appliquer les migrations :
+5. Apply database migrations:
 
 ```bash
 python manage.py migrate
 ```
 
-6. Creer un super utilisateur :
+6. Create a superuser:
 
 ```bash
 python manage.py createsuperuser
 ```
 
-7. Demarrer le serveur :
+7. Start the development server:
 
 ```bash
 python manage.py runserver
 ```
 
-Le backend est disponible a l'adresse `http://127.0.0.1:8000/`.
+The backend is available at `http://127.0.0.1:8000/`.
 
+## JWT authentication
 
-## Principaux endpoints
+### Registration
 
-### Utilisateurs
+`POST /api/users/register/`
 
-| Methode | Endpoint | Description |
+```json
+{
+  "username": "participant",
+  "email": "participant@example.com",
+  "password": "securepassword123",
+  "is_organizer": false
+}
+```
+
+### Login
+
+`POST /api/users/login/`
+
+```json
+{
+  "username": "participant",
+  "password": "securepassword123"
+}
+```
+
+The response contains `access` and `refresh` JWT tokens.
+
+### Refresh token
+
+`POST /api/users/token/refresh/`
+
+```json
+{
+  "refresh": "JWT_REFRESH_TOKEN"
+}
+```
+
+Send the access token in the HTTP authorization header:
+
+```text
+Authorization: Bearer JWT_ACCESS_TOKEN
+```
+
+## Main endpoints
+
+### Users
+
+| Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/users/register/` | Creer un compte |
-| POST | `/api/users/login/` | Obtenir les jetons JWT |
-| POST | `/api/users/token/refresh/` | Actualiser le jeton JWT |
-| GET | `/api/users/me/` | Recuperer le profil connecte |
+| POST | `/api/users/register/` | Create an account |
+| POST | `/api/users/login/` | Obtain JWT tokens |
+| POST | `/api/users/token/refresh/` | Refresh the access token |
+| GET | `/api/users/me/` | Retrieve the authenticated user profile |
 
-### Evenements
+### Events
 
-| Methode | Endpoint | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/events/` | Liste des evenements |
-| POST | `/api/events/` | Creer un evenement (utilisateur organisateur) |
-| GET | `/api/events/{id}/` | Detail d'un evenement |
-| PUT/PATCH | `/api/events/{id}/` | Modifier un evenement |
-| DELETE | `/api/events/{id}/` | Supprimer un evenement |
+| GET | `/api/events/` | List events |
+| POST | `/api/events/` | Create an event (organizer only) |
+| GET | `/api/events/{id}/` | Retrieve event details |
+| PUT/PATCH | `/api/events/{id}/` | Update an event |
+| DELETE | `/api/events/{id}/` | Delete an event |
 
-### Inscriptions
+### Registrations
 
-| Methode | Endpoint | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/registrations/` | Liste des inscriptions de l'utilisateur connecte |
-| POST | `/api/registrations/` | Inscrire l'utilisateur a un evenement |
-| GET | `/api/registrations/{id}/` | Detail d'une inscription |
-| DELETE | `/api/registrations/{id}/` | Supprimer une inscription |
-| POST | `/api/registrations/{id}/cancel/` | Annuler une inscription |
+| GET | `/api/registrations/` | List the authenticated user's registrations |
+| POST | `/api/registrations/` | Register the authenticated user for an event |
+| GET | `/api/registrations/{id}/` | Retrieve registration details |
+| DELETE | `/api/registrations/{id}/` | Delete a registration |
+| POST | `/api/registrations/{id}/cancel/` | Cancel a registration |
 
 ## Administration
 
-L'interface d'administration est accessible avec :
+The Django administration interface is available at:
 
 `http://127.0.0.1:8000/admin/`
 
+## Tests
 
-Ces valeurs peuvent etre modifiees dans `System_inscription/settings.py`.
+Run the test suite:
+
+```bash
+python manage.py test
+```
+
+## Production notes
+
+Before deploying to production:
+
+1. Replace `SECRET_KEY` with a secure environment variable.
+2. Set `DEBUG=False`.
+3. Add authorized domain names to `ALLOWED_HOSTS`.
+4. Configure a production-ready database.
+5. Configure static files and HTTPS.
