@@ -20,35 +20,10 @@ REST API that allows users to create accounts, view events, and register for or 
 - Django REST Framework Simple JWT
 - SQLite
 
-## Project structure
-
-```text
-.
-|-- manage.py
-|-- db.sqlite3
-|-- System_inscription/
-|   |-- settings.py
-|   |-- urls.py
-|   |-- wsgi.py
-|   `-- asgi.py
-|-- users/
-|-- Events/
-|-- Registration/
-|-- requirements.txt
-`-- README.md
-```
-
 ## Installation
 
 1. Install Python 3.12 or a compatible version.
-
-2. Open the project directory:
-
-```bash
-cd c:\Users\bakar\Desktop\stage\System_inscription
-```
-
-3. Create and activate a virtual environment:
+2. Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
@@ -81,51 +56,6 @@ python manage.py runserver
 
 The backend is available at `http://127.0.0.1:8000/`.
 
-## JWT authentication
-
-### Registration
-
-`POST /api/users/register/`
-
-```json
-{
-  "username": "participant",
-  "email": "participant@example.com",
-  "password": "securepassword123",
-  "is_organizer": false
-}
-```
-
-### Login
-
-`POST /api/users/login/`
-
-```json
-{
-  "username": "participant",
-  "password": "securepassword123"
-}
-```
-
-The response contains `access` and `refresh` JWT tokens.
-
-### Refresh token
-
-`POST /api/users/token/refresh/`
-
-```json
-{
-  "refresh": "JWT_REFRESH_TOKEN"
-}
-```
-
-Send the access token in the HTTP authorization header:
-
-```text
-Authorization: Bearer JWT_ACCESS_TOKEN
-```
-
-## Main endpoints
 
 ### Users
 
